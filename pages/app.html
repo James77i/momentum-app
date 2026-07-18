@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#40039d">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Momentum">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://images.unsplash.com data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self';">
+<title>Dashboard — Momentum</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="lp-nav">
+  <a href="index.html" class="lp-nav-logo"><span>M</span>Momentum</a>
+  <div class="lp-nav-auth" data-auth-area></div>
+</header>
+
+<div class="hero">
+  <div class="hero-top">
+    <div>
+      <div class="hero-label">Habit & Goal Tracker</div>
+      <h1>Welcome back, <em id="appUserName">there</em>.</h1>
+      <div class="hero-sub">Small actions, compounded. Everything here is tied to your account.</div>
+    </div>
+    <div class="today-pill" id="todayPill">
+      <span class="clock-dot"></span>
+      <span id="clockTime">--:--:--</span>
+      <span class="pill-sep">·</span>
+      <span id="clockDate">—</span>
+    </div>
+  </div>
+  <div class="stats-bar">
+    <div class="stat"><div class="stat-num c-flame" id="statHabits">0</div><div class="stat-label">ACTIVE HABITS</div></div>
+    <div class="stat"><div class="stat-num c-flame" id="statBestStreak">0</div><div class="stat-label">BEST STREAK (DAYS)</div></div>
+    <div class="stat"><div class="stat-num c-teal" id="statGoals">0</div><div class="stat-label">ACTIVE GOALS</div></div>
+    <div class="stat"><div class="stat-num c-violet" id="statToday">0%</div><div class="stat-label">TODAY'S COMPLETION</div></div>
+  </div>
+</div>
+
+<div class="nav-tabs">
+  <div class="tab active" onclick="showTab('dashboard', this)">Dashboard</div>
+  <div class="tab" onclick="showTab('calendar', this)">Calendar</div>
+  <div class="tab" onclick="showTab('habits', this)">Habits</div>
+  <div class="tab" onclick="showTab('goals', this)">Goals</div>
+  <div class="tab" onclick="showTab('insights', this)">Insights</div>
+</div>
+
+<main>
+
+  <!-- DASHBOARD -->
+  <section id="dashboard" class="section active">
+    <div class="section-header"><h2>Today</h2></div>
+    <div class="section-desc">A snapshot of what's due today and how close your goals are to the finish line.</div>
+    <div class="dash-grid">
+      <div class="panel">
+        <div class="panel-title">Today's habits <span class="count-badge" id="todayCountBadge">0/0</span></div>
+        <div id="todayList"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Goal progress <span class="count-badge" id="goalCountBadge">0</span></div>
+        <div id="dashGoalList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALENDAR -->
+  <section id="calendar" class="section">
+    <div class="section-header">
+      <h2>Calendar</h2>
+      <div class="cal-nav">
+        <button class="icon-btn" onclick="calShiftMonth(-1)" title="Previous month">‹</button>
+        <div class="cal-month-label" id="calMonthLabel">—</div>
+        <button class="icon-btn" onclick="calShiftMonth(1)" title="Next month">›</button>
+        <button class="btn btn-ghost btn-sm" onclick="calGoToday()">Today</button>
+      </div>
+    </div>
+    <div class="section-desc">See your month at a glance. Click any day to log habits retroactively or check what's due.</div>
+    <div class="cal-grid-wrap">
+      <div class="cal-weekdays">
+        <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+    </div>
+  </section>
+
+  <!-- HABITS -->
+  <section id="habits" class="section">
+    <div class="section-header">
+      <h2>Habits</h2>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-ghost" onclick="exportData()">⤓ Export data</button>
+        <button class="btn btn-ghost" onclick="document.getElementById('importFile').click()">⤒ Import data</button>
+        <input type="file" id="importFile" accept="application/json" style="display:none" onchange="importData(this.files[0])">
+        <button class="btn btn-primary" onclick="openHabitModal()">+ New habit</button>
+      </div>
+    </div>
+    <div class="section-desc">Daily or weekly routines you're building. Check them off as you go — streaks update automatically.</div>
+    <div class="cards-grid" id="habitsGrid"></div>
+  </section>
+
+  <!-- GOALS -->
+  <section id="goals" class="section">
+    <div class="section-header">
+      <h2>Goals</h2>
+      <button class="btn btn-teal" onclick="openGoalModal()">+ New goal</button>
+    </div>
+    <div class="section-desc">Bigger outcomes you're working toward. Break them into milestones or track progress directly.</div>
+    <div class="cards-grid" id="goalsGrid"></div>
+  </section>
+
+  <!-- INSIGHTS -->
+  <section id="insights" class="section">
+    <div class="section-header"><h2>Insights</h2></div>
+    <div class="section-desc">Visual breakdowns of your consistency — where your effort is going and how it's trending.</div>
+    <div class="insights-grid">
+      <div class="panel">
+        <div class="panel-title">Completion share by habit</div>
+        <div id="donutPanel"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Last 7 days</div>
+        <div id="barPanel"></div>
+      </div>
+      <div class="panel full">
+        <div class="panel-title">Activity heatmap <span style="font-weight:400; font-size:11.5px; color:var(--muted); font-family:'JetBrains Mono',monospace;">last 18 weeks</span></div>
+        <div id="heatmapPanel"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Streak leaderboard</div>
+        <div id="leaderboardPanel"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Goals overview</div>
+        <div id="goalsDonutPanel"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="app-footer">MOMENTUM · data is stored under your account in this browser · export anytime from the Habits tab</footer>
+
+<!-- HABIT MODAL -->
+<div class="modal-overlay" id="habitModalOverlay">
+  <div class="modal">
+    <div class="modal-head"><h3 id="habitModalTitle">New habit</h3><div class="modal-close" onclick="closeModal('habitModalOverlay')">&times;</div></div>
+    <input type="hidden" id="habitEditId">
+    <div class="field"><label>Habit name</label><input type="text" id="habitName" maxlength="80" placeholder="e.g. Read 10 pages"></div>
+    <div class="field"><label>Category</label>
+      <select id="habitCategory">
+        <option>Health</option><option>Mindfulness</option><option>Learning</option>
+        <option>Productivity</option><option>Finance</option><option>Creative</option><option>Other</option>
+      </select>
+    </div>
+    <div class="field"><label>Icon</label><div class="icon-pick" id="habitIconPick"></div></div>
+    <div class="field"><label>Color</label><div class="color-pick" id="habitColorPick"></div></div>
+    <div class="field"><label>Frequency</label><div class="freq-opts" id="habitFreqPick"></div></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" style="flex:0;" id="habitDeleteBtn" onclick="deleteHabitFromModal()">Delete</button>
+      <button class="btn btn-primary" onclick="saveHabit()">Save habit</button>
+    </div>
+  </div>
+</div>
+
+<!-- GOAL MODAL -->
+<div class="modal-overlay" id="goalModalOverlay">
+  <div class="modal">
+    <div class="modal-head"><h3 id="goalModalTitle">New goal</h3><div class="modal-close" onclick="closeModal('goalModalOverlay')">&times;</div></div>
+    <input type="hidden" id="goalEditId">
+    <div class="field"><label>Goal title</label><input type="text" id="goalTitle" maxlength="120" placeholder="e.g. Run a half marathon"></div>
+    <div class="field"><label>Description (optional)</label><textarea id="goalDesc" maxlength="2000" placeholder="Why this matters, or how you'll get there..."></textarea></div>
+    <div class="field"><label>Category</label>
+      <select id="goalCategory">
+        <option>Health</option><option>Career</option><option>Learning</option>
+        <option>Finance</option><option>Personal</option><option>Creative</option><option>Other</option>
+      </select>
+    </div>
+    <div class="field"><label>Target date (optional)</label><input type="date" id="goalDate"></div>
+    <div class="field"><label>Color</label><div class="color-pick" id="goalColorPick"></div></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" style="flex:0;" id="goalDeleteBtn" onclick="deleteGoalFromModal()">Delete</button>
+      <button class="btn btn-teal" onclick="saveGoal()">Save goal</button>
+    </div>
+  </div>
+</div>
+
+<!-- DAY MODAL -->
+<div class="modal-overlay" id="dayModalOverlay">
+  <div class="modal">
+    <div class="modal-head"><h3 id="dayModalTitle">Day</h3><div class="modal-close" onclick="closeModal('dayModalOverlay')">&times;</div></div>
+    <div id="dayModalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#40039d">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Momentum">
+<title>Contact — Momentum</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="lp-nav">
+  <a href="index.html" class="lp-nav-logo"><span>M</span>Momentum</a>
+  <nav class="lp-nav-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="blog.html">Blog</a>
+    <a href="community.html">Community</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div class="lp-nav-auth" data-auth-area></div>
+  <button class="lp-nav-burger" id="navBurger" aria-label="Menu">☰</button>
+</header>
+<div class="lp-nav-mobile" id="navMobile">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="blog.html">Blog</a>
+  <a href="community.html">Community</a>
+  <a href="contact.html">Contact</a>
+  <div class="lp-nav-auth" data-auth-area></div>
+</div>
+
+<div class="page-hero">
+  <div class="hero-label">Get in touch</div>
+  <h1>Contact us</h1>
+  <div class="hero-sub">Have a question, feature request, or just want to say hi? Reach out — we actually reply.</div>
+</div>
+
+<div class="page-body wide">
+  <div class="contact-layout">
+    <div>
+      <div class="lp-contact-grid" style="grid-template-columns:1fr;">
+        <a class="lp-contact-card" href="mailto:imesfunnel@gmail.com">
+          <div class="lp-contact-icon">✉️</div>
+          <div>
+            <div class="lp-contact-label">Email</div>
+            <div class="lp-contact-value">imesfunnel@gmail.com</div>
+          </div>
+        </a>
+        <a class="lp-contact-card" href="tel:+2348169562394">
+          <div class="lp-contact-icon">📞</div>
+          <div>
+            <div class="lp-contact-label">Phone / WhatsApp</div>
+            <div class="lp-contact-value">+234 816 956 2394</div>
+          </div>
+        </a>
+        <a class="lp-contact-card" href="community.html">
+          <div class="lp-contact-icon">💬</div>
+          <div>
+            <div class="lp-contact-label">Prefer public discussion?</div>
+            <div class="lp-contact-value">Ask in the community board</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="contact-form-panel">
+      <h2>Send a message</h2>
+      <p style="font-size:12.5px; color:var(--muted2); margin-bottom:20px;">This demo form doesn't send anywhere yet — for now, please use the email above.</p>
+      <form id="contactForm">
+        <div class="field"><label>Your name</label><input type="text" required placeholder="Jane Doe"></div>
+        <div class="field"><label>Email</label><input type="email" required placeholder="you@example.com"></div>
+        <div class="field"><label>Message</label><textarea required placeholder="How can we help?"></textarea></div>
+        <button class="btn btn-primary" type="submit" style="width:100%; justify-content:center;">Send message</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="lp-footer">
+  <div class="lp-footer-logo">Momentum</div>
+  <div class="lp-footer-copy">© 2026 · Created by James I.</div>
+  <div class="lp-footer-links">
+    <a href="about.html">About</a>
+    <a href="blog.html">Blog</a>
+    <a href="community.html">Community</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/contact.js"></script>
+</body>
+</html>

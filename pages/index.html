@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#40039d">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Momentum">
+<title>Momentum — Habit & Goal Tracker</title>
+<meta name="description" content="Momentum is a habit and goal tracker that turns your daily routines into streaks, and your streaks into real progress.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="lp-nav">
+  <a href="index.html" class="lp-nav-logo"><span>M</span>Momentum</a>
+  <nav class="lp-nav-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="blog.html">Blog</a>
+    <a href="community.html">Community</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div class="lp-nav-auth" data-auth-area></div>
+  <button class="lp-nav-burger" id="navBurger" aria-label="Menu">☰</button>
+</header>
+<div class="lp-nav-mobile" id="navMobile">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="blog.html">Blog</a>
+  <a href="community.html">Community</a>
+  <a href="contact.html">Contact</a>
+  <div class="lp-nav-auth" data-auth-area></div>
+</div>
+
+<main>
+  <section class="lp-hero">
+    <div class="lp-hero-badge">Now tracking your momentum</div>
+    <h1>Build habits that<br><em>actually stick.</em></h1>
+    <p class="lp-hero-sub">
+      Momentum turns your daily routines into streaks, your streaks into data, and
+      your data into real, measurable progress. Create a free account to start —
+      your habits and goals are private to you.
+    </p>
+    <div class="lp-hero-actions">
+      <a class="lp-btn-primary" href="signup.html">Start tracking free →</a>
+      <button class="lp-btn-ghost" onclick="document.getElementById('lp-achieve').scrollIntoView({behavior:'smooth'})">
+        See what's possible
+      </button>
+    </div>
+    <div class="lp-hero-visual">
+      <img
+        src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800&q=80&auto=format"
+        alt="Person writing in a habit journal"
+        onerror="this.parentElement.style.display='none'"
+      >
+      <div class="lp-hero-visual-overlay">
+        <div class="lp-hero-visual-stat">21 days</div>
+        <div class="lp-hero-visual-label">Until a habit becomes automatic</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="lp-numbers">
+    <div class="lp-num-item">
+      <div class="lp-num-value">21</div>
+      <div class="lp-num-label">Days to form a new habit on average</div>
+    </div>
+    <div class="lp-num-item">
+      <div class="lp-num-value c-teal">66</div>
+      <div class="lp-num-label">Days until it becomes fully automatic</div>
+    </div>
+    <div class="lp-num-item">
+      <div class="lp-num-value c-violet">1%</div>
+      <div class="lp-num-label">Daily improvement compounds to 37× better in a year</div>
+    </div>
+    <div class="lp-num-item">
+      <div class="lp-num-value">100%</div>
+      <div class="lp-num-label">Yours — every habit is tied to your own account</div>
+    </div>
+  </div>
+
+  <div class="lp-achieve" id="lp-achieve">
+    <div class="lp-section-label">What you'll achieve</div>
+    <h2>Everything you need to<br><em>build momentum</em></h2>
+    <div class="lp-achieve-grid">
+      <div class="lp-achieve-card">
+        <div class="lp-achieve-icon">🔥</div>
+        <h3>Unbreakable streaks</h3>
+        <p>Track daily, weekly or custom-frequency habits. Your longest streak is always visible — making it painful to break.</p>
+      </div>
+      <div class="lp-achieve-card">
+        <div class="lp-achieve-icon">🎯</div>
+        <h3>Goal-oriented focus</h3>
+        <p>Set meaningful goals with deadlines and progress tracking. See exactly what percentage of each goal is done at a glance.</p>
+      </div>
+      <div class="lp-achieve-card">
+        <div class="lp-achieve-icon">📊</div>
+        <h3>Deep insights</h3>
+        <p>18-week activity heatmaps, bar charts, streak leaderboards — your consistency visualised in a way that motivates action.</p>
+      </div>
+      <div class="lp-achieve-card">
+        <div class="lp-achieve-icon">🗓️</div>
+        <h3>Retroactive logging</h3>
+        <p>Missed a day? Click any day on the calendar to log your habits after the fact. Life happens — your data stays accurate.</p>
+      </div>
+      <div class="lp-achieve-card">
+        <div class="lp-achieve-icon">🔒</div>
+        <h3>Private to your account</h3>
+        <p>Your habits and goals are tied to your login, not shared with other visitors — export a backup any time you want.</p>
+      </div>
+      <div class="lp-achieve-card">
+        <div class="lp-achieve-icon">💬</div>
+        <h3>A community that gets it</h3>
+        <p>Read what other people are learning about consistency, and join the conversation once you've created an account.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="lp-showcase">
+    <div class="lp-showcase-inner">
+      <div class="lp-showcase-img">
+        <img
+          src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=800&q=80&auto=format"
+          alt="Planning and goal setting"
+          onerror="this.style.display='none'"
+        >
+      </div>
+      <div class="lp-showcase-content">
+        <div class="lp-section-label">How it works</div>
+        <h2>Your system for<br><em>compounding progress</em></h2>
+        <p>
+          Most habit apps bombard you with notifications, gamification, and
+          subscription fees. Momentum cuts all of that out. You get a clean,
+          focused tool that shows you the truth about your consistency.
+        </p>
+        <div class="lp-feature-list">
+          <div class="lp-feature-item"><div class="lp-feature-dot">✓</div>Add habits in under 30 seconds — choose icon, colour, and frequency</div>
+          <div class="lp-feature-item"><div class="lp-feature-dot">✓</div>Check off habits daily and watch streaks grow automatically</div>
+          <div class="lp-feature-item"><div class="lp-feature-dot">✓</div>Review your week on the insights dashboard every Sunday</div>
+          <div class="lp-feature-item"><div class="lp-feature-dot">✓</div>Export your data as JSON — no lock-in, ever</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lp-showcase" style="background: var(--bg); border-top: 1px solid var(--border);">
+    <div class="lp-showcase-inner reverse">
+      <div class="lp-showcase-img">
+        <img
+          src="https://images.unsplash.com/photo-1512758017271-d7b84c2113f1?w=800&q=80&auto=format"
+          alt="Consistency and data tracking"
+          onerror="this.style.display='none'"
+        >
+      </div>
+      <div class="lp-showcase-content">
+        <div class="lp-section-label">Consistency made visible</div>
+        <h2>See your whole year<br><em>at a glance</em></h2>
+        <p>
+          The 18-week activity heatmap shows you where you showed up and
+          where you didn't — no hiding from the data. The streak leaderboard
+          keeps your best habits front and centre.
+        </p>
+        <div class="lp-feature-list">
+          <div class="lp-feature-item"><div class="lp-feature-dot">✓</div>Heatmap across 18 weeks of activity — just like GitHub contributions</div>
+          <div class="lp-feature-item"><div class="lp-feature-dot">✓</div>Bar charts for your last 7 days of completion rates</div>
+          <div class="lp-feature-item"><div class="lp-feature-dot">✓</div>Goal completion donut chart — see what's on track and what's slipping</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lp-principles">
+    <h2>Four principles this tool is built on</h2>
+    <div class="lp-principles-grid">
+      <div class="lp-principle-card">
+        <div class="lp-principle-num">01 — Identity</div>
+        <h3>You become what you repeatedly do</h3>
+        <p>Tracking isn't about guilt — it's about building evidence that you're the kind of person who shows up. Each check-off is a vote for your identity.</p>
+      </div>
+      <div class="lp-principle-card">
+        <div class="lp-principle-num">02 — Simplicity</div>
+        <h3>Fewer features, more focus</h3>
+        <p>Apps with 50 features encourage procrastination on setup. Momentum gets out of the way so you spend your energy on actual habits, not managing software.</p>
+      </div>
+      <div class="lp-principle-card">
+        <div class="lp-principle-num">03 — Ownership</div>
+        <h3>Your data belongs to you</h3>
+        <p>Your habits live behind your account, not in a public feed. Export a full backup any time — no lock-in.</p>
+      </div>
+      <div class="lp-principle-card">
+        <div class="lp-principle-num">04 — Compounding</div>
+        <h3>Small actions, stacked daily</h3>
+        <p>1% better every day is 37× better in a year. The goal isn't perfection — it's a streak long enough that missing feels wrong.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="lp-cta-banner">
+    <h2>Ready to build your<br><em>first streak?</em></h2>
+    <p>Create a free account and add your first habit in under a minute.</p>
+    <a class="lp-btn-primary" href="signup.html" style="margin: 0 auto; width: max-content;">Create your account →</a>
+  </div>
+</main>
+
+<div class="lp-footer">
+  <div class="lp-footer-logo">Momentum</div>
+  <div class="lp-footer-copy">© 2026 · Created by James I.</div>
+  <div class="lp-footer-links">
+    <a href="about.html">About</a>
+    <a href="blog.html">Blog</a>
+    <a href="community.html">Community</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/nav.js"></script>
+</body>
+</html>
