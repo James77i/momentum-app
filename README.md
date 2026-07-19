@@ -4,6 +4,24 @@ This is your app restructured so **both the frontend and backend run on
 Vercel** — no second host needed. Here's what changed and why, then the
 step-by-step to get it live.
 
+## What's new in this update
+
+- **Redesigned UI** — fixed a leftover dark-theme contrast bug on the
+  dashboard tab bar, rebuilt login/signup as a premium two-panel layout,
+  removed the outdated "stored in your browser" copy.
+- **Public profiles** — every user gets a profile page (`profile.html?id=`)
+  with a bio, follower/following counts, and their posts. Click any name
+  in the Community board to view it.
+- **Follow, like, delete-your-own-post** — all backed by real tables
+  (`follows`, `post_likes`), not client-side state.
+- **Admin console** — a separate login at `/admin-login.html` and
+  dashboard at `/admin-dashboard.html` for suspending/removing users,
+  removing posts, managing complaints, and adding/removing other admins.
+- **Email verification + password reset** — sent via Resend (free tier,
+  no card required). See "Email setup" below.
+- Starter/seed community posts were removed — the board now starts empty
+  and fills up with real users.
+
 ## What changed and why
 
 Vercel's backend isn't a server that stays running — it's serverless
@@ -55,11 +73,16 @@ npm install
 cp .env.example .env
 ```
 
-Open `.env` and fill in two values:
+Open `.env` and fill in:
 
 ```
 DATABASE_URL=postgresql://your-neon-pooled-connection-string
 SESSION_SECRET=
+RESEND_API_KEY=
+EMAIL_FROM="Momentum <onboarding@resend.dev>"
+APP_URL=http://localhost:3000
+ADMIN_EMAIL=
+ADMIN_PASSWORD=
 ```
 
 Generate the secret:
@@ -70,15 +93,29 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 
 Paste the output after `SESSION_SECRET=`.
 
+**Email setup (Resend, free, no card):** create a free account at
+https://resend.com, grab an API key, and paste it after `RESEND_API_KEY=`.
+`onboarding@resend.dev` works as the sender immediately with zero extra
+setup — once you verify your own domain in Resend you can switch
+`EMAIL_FROM` to your own address. If you leave `RESEND_API_KEY` blank,
+verification/reset emails are printed to the server console instead of
+sent, so signup and login still work locally without it.
+
+**Admin bootstrap (optional but recommended):** set `ADMIN_EMAIL` and
+`ADMIN_PASSWORD` before the next step to create your first platform
+admin account — the one you'll use to log into `/admin-login.html`.
+
 ## Step 3 — Create your tables
 
-This runs once and sets up the database:
+This runs once and sets up the database (safe to re-run after pulling
+schema changes — it only adds what's missing):
 
 ```bash
 npm run init-db
 ```
 
-You should see `Tables ready.` and `Seeded starter community posts.`
+You should see `Tables ready.`, and — if you set `ADMIN_EMAIL` /
+`ADMIN_PASSWORD` — `Bootstrapped admin account: you@example.com`.
 
 ## Step 4 — Push to GitHub
 
@@ -110,6 +147,11 @@ git push -u origin main
 4. Before clicking Deploy, expand **Environment Variables** and add:
    - `DATABASE_URL` → your Neon pooled connection string
    - `SESSION_SECRET` → the same value you generated in Step 2
+   - `RESEND_API_KEY` → your Resend key (leave blank to skip real emails)
+   - `EMAIL_FROM` → e.g. `Momentum <onboarding@resend.dev>`
+   - `APP_URL` → your Vercel URL, e.g. `https://momentum.vercel.app`
+     (you can add this after the first deploy once you know the URL,
+     then redeploy)
 5. Click **Deploy**.
 
 That's it — Vercel gives you a live URL (something like
@@ -122,7 +164,12 @@ That's it — Vercel gives you a live URL (something like
   your browser).
 - Log out, and `/app.html` should redirect you to the login page instead
   of showing your dashboard.
-- Check the Community tab — you should see the two seeded posts.
+- Check your inbox (or the server console, if `RESEND_API_KEY` isn't set)
+  for the account-activation email after signing up.
+- Post something in Community, then click your own name to see your
+  public profile.
+- Log into `/admin-login.html` with your `ADMIN_EMAIL`/`ADMIN_PASSWORD`
+  account and confirm the dashboard loads at `/admin-dashboard.html`.
 
 ## If something breaks
 
@@ -147,5 +194,8 @@ That's it — Vercel gives you a live URL (something like
   hard guarantee. The actual security backstop is the per-account
   lockout after 5 failed logins, which lives in Postgres and doesn't
   reset.
-- No email verification or password reset flow exists yet — same gap as
-  before, just flagging it again since it matters more with real users.
+- Resend's free tier is 100 emails/day and 3,000/month — plenty for
+  early usage, but worth knowing if the app grows.
+- The very first admin can only be created via `ADMIN_EMAIL`/
+  `ADMIN_PASSWORD` + `npm run init-db`. After that, admins can promote
+  other users to admin from the "Admins" tab in the admin console.

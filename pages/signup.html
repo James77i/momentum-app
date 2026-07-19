@@ -37,29 +37,41 @@
   <div class="lp-nav-auth" data-auth-area></div>
 </div>
 
-<div class="auth-wrap">
-  <div class="auth-card">
-    <div class="hero-label">Get started</div>
-    <h1>Create your account</h1>
-    <div class="hero-sub">Free, and takes about thirty seconds. Your habits and goals stay private to your account.</div>
+<div class="auth-split">
+  <div class="auth-side">
+    <div class="auth-side-inner">
+      <div class="auth-side-logo"><span>M</span>Momentum</div>
+      <h2>Start your streak today.</h2>
+      <p>Thirty seconds to create an account. No credit card, no clutter — just the habit tracker and the community around it.</p>
+      <ul class="auth-side-points">
+        <li>Unlimited habits, goals, and streak tracking</li>
+        <li>A profile you control — followers, posts, and progress</li>
+        <li>Your data lives in your account, not just a browser tab</li>
+      </ul>
+    </div>
+  </div>
+  <div class="auth-form-side">
+    <div class="auth-card">
+      <div class="hero-label">Get started</div>
+      <h1>Create your account</h1>
+      <div class="hero-sub">Free, and takes about thirty seconds. Your habits and goals stay private to your account.</div>
 
-    <div class="auth-alert" id="signupAlert"></div>
+      <div class="auth-alert" id="signupAlert"></div>
 
-    <form id="signupForm">
-      <div class="field"><label>Name</label><input type="text" id="signupName" required autocomplete="name" placeholder="Jane Doe"></div>
-      <div class="field"><label>Email</label><input type="email" id="signupEmail" required autocomplete="email" placeholder="you@example.com"></div>
-      <div class="field">
-        <label>Password</label>
-        <input type="password" id="signupPassword" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters">
-        <div class="field-hint">Minimum 8 characters. Avoid common passwords.</div>
-      </div>
-      <button class="btn btn-primary" type="submit" style="width:100%; justify-content:center;">Create account</button>
-    </form>
+      <form id="signupForm">
+        <div class="field"><label>Name</label><input type="text" id="signupName" required autocomplete="name" placeholder="Jane Doe"></div>
+        <div class="field"><label>Email</label><input type="email" id="signupEmail" required autocomplete="email" placeholder="you@example.com"></div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" id="signupPassword" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters">
+          <div class="field-hint">Minimum 8 characters. Avoid common passwords.</div>
+        </div>
+        <button class="btn btn-primary" type="submit" style="width:100%; justify-content:center;">Create account</button>
+      </form>
 
-    <div class="auth-switch">Already have an account? <a id="loginLink" href="login.html">Log in</a></div>
+      <div class="auth-switch">Already have an account? <a id="loginLink" href="login.html">Log in</a></div>
 
-    <div class="auth-note">
-      Demo notice: this account system runs entirely in your browser's local storage — there's no server behind it. Accounts only exist on this device and browser, and passwords aren't stored with real cryptographic security. Don't use a password you use elsewhere.
+      <div class="auth-fineprint">By creating an account you agree to receive an email to confirm your address.</div>
     </div>
   </div>
 </div>

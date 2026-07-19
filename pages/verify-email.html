@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#40039d">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>Verify email — Momentum</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="lp-nav">
+  <a href="index.html" class="lp-nav-logo"><span>M</span>Momentum</a>
+  <div class="lp-nav-auth" data-auth-area></div>
+</header>
+
+<div class="auth-wrap">
+  <div class="auth-card" style="text-align:center;">
+    <div id="verifyIcon" style="font-size:40px; margin-bottom:12px;">⏳</div>
+    <h1 id="verifyTitle">Confirming your email…</h1>
+    <div class="hero-sub" id="verifyMessage">One moment.</div>
+    <div class="auth-switch" style="margin-top:24px;"><a href="app.html">Go to your dashboard</a></div>
+  </div>
+</div>
+
+<script src="js/auth.js"></script>
+<script>
+  (async () => {
+    const params = new URLSearchParams(window.location.search);
+    const token = params.get('token');
+    const titleEl = document.getElementById('verifyTitle');
+    const msgEl = document.getElementById('verifyMessage');
+    const iconEl = document.getElementById('verifyIcon');
+    if (!token) {
+      iconEl.textContent = '⚠️';
+      titleEl.textContent = 'Missing verification link';
+      msgEl.textContent = 'This page needs a verification token — use the link from your email.';
+      return;
+    }
+    try {
+      const res = await fetch('/api/auth/verify-email', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin',
+        body: JSON.stringify({ token }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.ok) {
+        iconEl.textContent = '✅';
+        titleEl.textContent = 'Email confirmed';
+        msgEl.textContent = 'Your account is fully activated.';
+      } else {
+        iconEl.textContent = '⚠️';
+        titleEl.textContent = 'Couldn\'t verify';
+        msgEl.textContent = data.error || 'That link is invalid or expired.';
+      }
+    } catch (e) {
+      iconEl.textContent = '⚠️';
+      titleEl.textContent = 'Couldn\'t verify';
+      msgEl.textContent = 'Could not reach the server. Try again shortly.';
+    }
+  })();
+</script>
+</body>
+</html>

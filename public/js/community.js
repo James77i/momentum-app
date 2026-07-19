@@ -129,24 +129,31 @@ function renderPostsList() {
   }
 
   list.innerHTML = visible.map(p => `
-    <div class="post-card">
+    <div class="post-card" data-post-id="${p.id}">
       <div class="post-head">
-        <div class="post-author-row">
+        <a class="post-author-row" href="profile.html?id=${p.authorId}">
           <div class="post-avatar">${initials(p.author)}</div>
           <div>
             <div class="post-title">${communityEscapeHtml(p.title)}</div>
             <div class="post-meta">${communityEscapeHtml(p.author)} · ${fmtRelative(p.createdAt)}</div>
           </div>
-        </div>
+        </a>
+        ${p.canDelete ? `<button class="btn btn-ghost btn-sm" onclick="deleteCommunityPost(${p.id})">Delete</button>` : ''}
       </div>
       <div class="post-body">${communityEscapeHtml(p.body)}</div>
+      <div class="post-actions-row">
+        <button class="like-btn ${p.likedByMe ? 'liked' : ''}" onclick="toggleCommunityLike(${p.id}, this)">
+          <span class="like-icon">${p.likedByMe ? '♥' : '♡'}</span> <span class="like-count">${p.likeCount}</span>
+        </button>
+        ${user && !p.canDelete ? `<button class="btn btn-ghost btn-sm" onclick="reportCommunityPost(${p.id})">Report</button>` : ''}
+      </div>
       ${p.replies && p.replies.length ? `
       <div class="replies">
         ${p.replies.map(r => `
           <div class="reply-row">
-            <div class="post-avatar">${initials(r.author)}</div>
+            <a href="profile.html?id=${r.authorId}"><div class="post-avatar">${initials(r.author)}</div></a>
             <div class="reply-body">
-              <div class="reply-author">${communityEscapeHtml(r.author)}</div>
+              <a class="reply-author" href="profile.html?id=${r.authorId}">${communityEscapeHtml(r.author)}</a>
               <div class="reply-text">${communityEscapeHtml(r.body)}</div>
               <div class="reply-meta">${fmtRelative(r.createdAt)}</div>
             </div>
@@ -241,6 +248,37 @@ async function submitReply(postId) {
     post.replies.push(result.reply);
   }
   renderPostsList();
+}
+
+async function toggleCommunityLike(postId, btn) {
+  const user = getCurrentUser();
+  if (!user) { window.location.href = 'login.html?next=community.html'; return; }
+  const liked = btn.classList.contains('liked');
+  const result = await communityApi(`/api/community/posts/${postId}/like`, { method: liked ? 'DELETE' : 'POST' });
+  if (!result.ok) { alert(result.error); return; }
+  btn.classList.toggle('liked', !liked);
+  btn.querySelector('.like-icon').textContent = liked ? '♡' : '♥';
+  btn.querySelector('.like-count').textContent = result.likeCount;
+  const post = communityPosts.find(p => p.id === postId);
+  if (post) { post.likedByMe = !liked; post.likeCount = result.likeCount; }
+}
+
+async function deleteCommunityPost(postId) {
+  if (!confirm('Delete this post? This can\'t be undone.')) return;
+  const result = await communityApi(`/api/community/posts/${postId}`, { method: 'DELETE' });
+  if (!result.ok) { alert(result.error); return; }
+  communityPosts = communityPosts.filter(p => p.id !== postId);
+  renderPostsList();
+}
+
+async function reportCommunityPost(postId) {
+  const reason = prompt('What\'s wrong with this post? A short reason helps our team review it.');
+  if (!reason || !reason.trim()) return;
+  const result = await communityApi('/api/reports', {
+    method: 'POST',
+    body: JSON.stringify({ targetType: 'post', targetId: postId, reason: reason.trim() }),
+  });
+  alert(result.ok ? (result.message || 'Report sent.') : result.error);
 }
 
 document.addEventListener('DOMContentLoaded', loadCommunity);

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1a0938">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin console — Momentum</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-body">
+
+<header class="admin-nav">
+  <div class="admin-nav-logo"><span>M</span>Momentum <em>admin</em></div>
+  <div class="admin-nav-user">
+    <span id="adminWhoami"></span>
+    <button class="btn btn-ghost btn-sm" onclick="adminLogout()">Log out</button>
+  </div>
+</header>
+
+<div class="admin-shell">
+  <nav class="admin-side">
+    <div class="admin-side-tab active" onclick="showAdminTab('overview', this)">Overview</div>
+    <div class="admin-side-tab" onclick="showAdminTab('users', this)">Users</div>
+    <div class="admin-side-tab" onclick="showAdminTab('posts', this)">Posts</div>
+    <div class="admin-side-tab" onclick="showAdminTab('reports', this)">Complaints <span class="admin-badge" id="reportsBadge"></span></div>
+    <div class="admin-side-tab" onclick="showAdminTab('admins', this)">Admins</div>
+    <div class="admin-side-tab" onclick="showAdminTab('audit', this)">Audit log</div>
+  </nav>
+
+  <main class="admin-main">
+
+    <section id="admin-overview" class="admin-section active">
+      <h1>Platform overview</h1>
+      <div class="admin-stats-grid" id="statsGrid"></div>
+    </section>
+
+    <section id="admin-users" class="admin-section">
+      <h1>Users</h1>
+      <div class="admin-toolbar">
+        <input type="search" id="userSearch" placeholder="Search by name or email…">
+        <button class="btn btn-ghost" onclick="loadUsers()">Search</button>
+      </div>
+      <div class="admin-table-wrap"><table class="admin-table" id="usersTable"><tbody></tbody></table></div>
+    </section>
+
+    <section id="admin-posts" class="admin-section">
+      <h1>Posts</h1>
+      <div class="section-desc">Every community post, newest first. Remove anything that violates guidelines.</div>
+      <div id="postsTableWrap"></div>
+    </section>
+
+    <section id="admin-reports" class="admin-section">
+      <h1>Complaints</h1>
+      <div class="admin-toolbar">
+        <select id="reportStatusFilter" onchange="loadReports()">
+          <option value="open">Open</option>
+          <option value="resolved">Resolved</option>
+          <option value="dismissed">Dismissed</option>
+        </select>
+      </div>
+      <div id="reportsList"></div>
+    </section>
+
+    <section id="admin-admins" class="admin-section">
+      <h1>Platform admins</h1>
+      <div class="section-desc">Promote an existing user to admin by email, or remove admin access.</div>
+      <div class="admin-toolbar">
+        <input type="text" id="promoteEmail" placeholder="user@example.com">
+        <button class="btn btn-primary" onclick="promoteByEmail()">Make admin</button>
+      </div>
+      <div class="admin-table-wrap"><table class="admin-table" id="adminsTable"><tbody></tbody></table></div>
+    </section>
+
+    <section id="admin-audit" class="admin-section">
+      <h1>Audit log</h1>
+      <div class="section-desc">Recent moderation actions taken by admins.</div>
+      <div class="admin-table-wrap"><table class="admin-table" id="auditTable"><tbody></tbody></table></div>
+    </section>
+
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/admin.js"></script>
+</body>
+</html>
